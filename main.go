@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"flag"
+	"fmt"
 	"log/slog"
 	"net"
 	"net/http"
@@ -19,6 +20,9 @@ import (
 	"bingo/web"
 )
 
+// version is set at build time with -ldflags "-X main.version=...".
+var version = "dev"
+
 func envOr(key, fallback string) string {
 	if v := os.Getenv(key); v != "" {
 		return v
@@ -29,7 +33,13 @@ func envOr(key, fallback string) string {
 func main() {
 	addr := flag.String("addr", envOr("BINGO_ADDR", ":8080"), "listen address (env BINGO_ADDR)")
 	dbPath := flag.String("db", envOr("BINGO_DB", "bingo.db"), "path to the SQLite database (env BINGO_DB)")
+	showVersion := flag.Bool("version", false, "print version and exit")
 	flag.Parse()
+
+	if *showVersion {
+		fmt.Println(version)
+		return
+	}
 
 	if err := run(*addr, *dbPath); err != nil {
 		slog.Error("fatal error", "err", err)
@@ -46,7 +56,7 @@ func run(addr, dbPath string) error {
 
 	// Wiring: SQLite repository -> business service -> HTTP handlers.
 	mux := http.NewServeMux()
-	mux.Handle("/api/", api.New(bingo.NewService(st)))
+	mux.Handle("/api/", api.New(bingo.NewService(st), version))
 	mux.Handle("/", web.Handler())
 
 	srv := &http.Server{

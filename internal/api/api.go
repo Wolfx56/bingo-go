@@ -35,12 +35,17 @@ type Service interface {
 	History(ctx context.Context, bingoID int64, limit int) ([]bingo.Event, error)
 }
 
-type handler struct{ svc Service }
+type handler struct {
+	svc     Service
+	version string
+}
 
 // New returns the handler for every route under /api/.
-func New(svc Service) http.Handler {
-	h := &handler{svc: svc}
+func New(svc Service, version string) http.Handler {
+	h := &handler{svc: svc, version: version}
 	mux := http.NewServeMux()
+
+	mux.HandleFunc("GET /api/version", h.getVersion)
 
 	mux.HandleFunc("GET /api/bingos", h.listBingos)
 	mux.HandleFunc("POST /api/bingos", h.createBingo)

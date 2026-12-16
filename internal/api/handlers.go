@@ -24,6 +24,10 @@ func replyEvents(w http.ResponseWriter, r *http.Request, events []bingo.Event, e
 	writeJSON(w, http.StatusOK, toEventsJSON(events))
 }
 
+func (h *handler) getVersion(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, versionJSON{Version: h.version})
+}
+
 func (h *handler) listBingos(w http.ResponseWriter, r *http.Request) {
 	bingos, err := h.svc.List(r.Context())
 	if err != nil {

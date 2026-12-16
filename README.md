@@ -116,6 +116,7 @@ message is shown to the user as-is, so it is in French.
 
 | Method   | Route                                     | Purpose                                             |
 | -------- | ----------------------------------------- | --------------------------------------------------- |
+| `GET`    | `/version`                                | Build version `{version}`                           |
 | `GET`    | `/bingos`                                 | List bingos (with progress)                         |
 | `POST`   | `/bingos`                                 | Create a bingo `{title, description, size, cells[]}` |
 | `GET`    | `/bingos/{id}`                            | A bingo and its cells                               |

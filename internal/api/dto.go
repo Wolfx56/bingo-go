@@ -33,6 +33,10 @@ type errorJSON struct {
 	Error string `json:"error"`
 }
 
+type versionJSON struct {
+	Version string `json:"version"`
+}
+
 type cellJSON struct {
 	ID        int64      `json:"id"`
 	Position  int        `json:"position"`

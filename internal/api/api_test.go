@@ -20,7 +20,7 @@ func newServer(t *testing.T) *httptest.Server {
 	if err != nil {
 		t.Fatal(err)
 	}
-	srv := httptest.NewServer(api.New(bingo.NewService(st)))
+	srv := httptest.NewServer(api.New(bingo.NewService(st), "test"))
 	t.Cleanup(func() {
 		srv.Close()
 		st.Close()
@@ -49,6 +49,19 @@ func call(t *testing.T, srv *httptest.Server, method, path, body string, out any
 }
 
 const newBingo = `{"title":"Test","size":3,"cells":["a","b","c","d","e","f","g","h","i"]}`
+
+func TestVersion(t *testing.T) {
+	srv := newServer(t)
+	var got struct {
+		Version string `json:"version"`
+	}
+	if status := call(t, srv, "GET", "/api/version", "", &got); status != http.StatusOK {
+		t.Fatalf("version: status = %d, want 200", status)
+	}
+	if got.Version != "test" {
+		t.Errorf("version = %q, want %q", got.Version, "test")
+	}
+}
 
 func TestBingoLifecycle(t *testing.T) {
 	srv := newServer(t)
