@@ -1,5 +1,7 @@
 # Bingo
 
+[![CI](https://github.com/Wolfx56/bingo-go/actions/workflows/ci.yml/badge.svg)](https://github.com/Wolfx56/bingo-go/actions/workflows/ci.yml)
+
 A self-hosted bingo app: build custom cards (3×3 to 6×6), check cells off over time, and every
 validation is saved to SQLite right away, along with its history.
 
@@ -65,6 +67,20 @@ The Vite dev server proxies `/api` to `localhost:8080`. `go run .` needs `web/di
 
 ```bash
 make test    # go vet + Go tests + TypeScript type check
+```
+
+## Install from a release
+
+Prebuilt Linux binaries for amd64 are published on the
+[Releases](https://github.com/Wolfx56/bingo-go/releases) page, together with the systemd unit and
+`SHA256SUMS`:
+
+```bash
+curl -LO https://github.com/Wolfx56/bingo-go/releases/latest/download/bingo-linux-amd64
+curl -LO https://github.com/Wolfx56/bingo-go/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS
+chmod +x bingo-linux-amd64
+./bingo-linux-amd64 -version
 ```
 
 ## Deploying with systemd
@@ -162,3 +178,7 @@ internal/store/       SQLite implementation of bingo.Repository
 web/                  Vue 3 + Vuetify front end; embed.go + handler.go embed and serve web/dist
 deploy/bingo.service  example systemd unit
 ```
+
+## License
+
+[MIT](LICENSE)

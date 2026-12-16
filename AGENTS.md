@@ -9,7 +9,7 @@ Self-hosted Go + SQLite bingo app with an embedded Vue 3 / Vuetify front end. Se
 - `make test` is the verification gate: `go vet . ./internal/... ./web`, `go test ./internal/... ./web`, then `npm run typecheck`. It creates a placeholder `web/dist/.gitkeep` so tests work without a full front-end build.
 - Focused Go tests: `go test ./internal/bingo -run TestValidateFlow` or `go test ./internal/api -run TestBingoLifecycle`. `internal/store` has no direct tests; it is covered through the service/API tests. There is no JS test suite — typecheck only.
 - Tests use real SQLite in `t.TempDir()` (no mocks) and `httptest` servers; keep it that way. `internal/bingo` tests are external (`package bingo_test`) and go through `store.Open`.
-- Dev loop: `go run . -addr 127.0.0.1:8080 -db bingo-dev.db` + `cd web && npm run dev` (Vite on 5173 proxies `/api` to `:8080`). `.claude/launch.json` mirrors the Go command.
+- Dev loop: `go run . -addr 127.0.0.1:8080 -db bingo-dev.db` + `cd web && npm run dev` (Vite on 5173 proxies `/api` to `:8080`).
 - `make linux` cross-compiles static Linux binaries into `build/` for `deploy/bingo.service`.
 
 ## Architecture constraints

@@ -47,7 +47,7 @@ jobs:
 
       - name: Checksums
         run: |
-          sha256sum build/bingo-linux-amd64 > SHA256SUMS
+          (cd build && sha256sum bingo-linux-amd64) > SHA256SUMS
 
       - name: Publish release
         env:
